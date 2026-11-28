@@ -7,7 +7,7 @@ import qs.services
 import qs.components
 
 PanelWindow {
-  id: bar
+  id: barWindow
   required property var modelData
   screen: modelData
   color: "transparent"
@@ -18,6 +18,10 @@ PanelWindow {
     top: margin
     left: margin
     right: margin
+  }
+
+  NotifPopups {
+    bar: barWindow
   }
 
   Rectangle {
@@ -47,8 +51,12 @@ PanelWindow {
       WidgetBox {
         HyprlandWorkspaces {
           id: workspaces
-          screen: bar.screen
+          screen: barWindow.screen
         }
+      }
+      WidgetBox {
+        AudioMenu {}
+        VolumeControl {}
       }
     }
 
@@ -57,7 +65,9 @@ PanelWindow {
       spacing: 6
       anchors.centerIn: parent
       WidgetBox {
-        Clock {bar: topBar}
+        Clock {
+          bar: topBar
+        }
       }
     }
 
@@ -73,16 +83,14 @@ PanelWindow {
         SystemTrayWidget {}
       }
       WidgetBox {
-        AudioMenu {}
-        VolumeControl {}
-      }
-      WidgetBox {
         CpuStatsMenu {}
         GpuStatsMenu {}
         NetworkStatsMenu {}
       }   // several widgets can share one box
       WidgetBox {
+        NotifMenu {}
         NightLightControl {}
+        WallpaperButton {}
         IdleButton {}
         PowerMenu {}
       }

@@ -25,7 +25,10 @@ PopupWindow {
   // 0 = rolled in, 1 = fully rolled out
   property real progress: open ? 1 : 0
   Behavior on progress {
-    NumberAnimation { duration: root.duration; easing.type: Easing.OutCubic }
+    NumberAnimation {
+      duration: root.duration
+      easing.type: Easing.OutCubic
+    }
   }
 
   onWantOpenChanged: {
@@ -44,11 +47,15 @@ PopupWindow {
   }
 
   // --- window: always full size, only the visible part animates ---
-  readonly property real fullHeight: Math.max(inner.childrenRect.height + padding * 2, ear + cornerRadius)
-
   visible: (open || progress > 0) && bar !== null
   color: "transparent"
-  implicitWidth: inner.childrenRect.width + padding * 2 + ear * 2
+
+  readonly property Item contentItem: inner.children.length > 0 ? inner.children[0] : null
+  readonly property real contentWidth: contentItem?.implicitWidth ?? 0
+  readonly property real contentHeight: contentItem?.implicitHeight ?? 0
+
+  readonly property real fullHeight: Math.max(contentHeight + padding * 2, ear + cornerRadius)
+  implicitWidth: contentWidth + padding * 2 + ear * 2
   implicitHeight: fullHeight
 
   // --- positioning: flush with the bar, aligned to the trigger ---
@@ -83,6 +90,7 @@ PopupWindow {
     anchors.fill: parent
     opacity: Theme.opacity      // match the bar's group opacity
     layer.enabled: true
+    visible: root.visible
 
     HoverHandler {
       id: popHover
@@ -115,25 +123,51 @@ PopupWindow {
           startY: 0
 
           // left ear (concave)
-          PathArc { x: path.r; y: path.r; radiusX: path.r; radiusY: path.r }
-          PathLine { x: path.r; y: path.h - path.c }
+          PathArc {
+            x: path.r
+            y: path.r
+            radiusX: path.r
+            radiusY: path.r
+          }
+          PathLine {
+            x: path.r
+            y: path.h - path.c
+          }
           // bottom-left corner
           PathArc {
-            x: path.r + path.c; y: path.h
-            radiusX: path.c; radiusY: path.c
+            x: path.r + path.c
+            y: path.h
+            radiusX: path.c
+            radiusY: path.c
             direction: PathArc.Counterclockwise
           }
-          PathLine { x: path.w - path.r - path.c; y: path.h }
+          PathLine {
+            x: path.w - path.r - path.c
+            y: path.h
+          }
           // bottom-right corner
           PathArc {
-            x: path.w - path.r; y: path.h - path.c
-            radiusX: path.c; radiusY: path.c
+            x: path.w - path.r
+            y: path.h - path.c
+            radiusX: path.c
+            radiusY: path.c
             direction: PathArc.Counterclockwise
           }
-          PathLine { x: path.w - path.r; y: path.r }
+          PathLine {
+            x: path.w - path.r
+            y: path.r
+          }
           // right ear (concave)
-          PathArc { x: path.w; y: 0; radiusX: path.r; radiusY: path.r }
-          PathLine { x: 0; y: 0 }
+          PathArc {
+            x: path.w
+            y: 0
+            radiusX: path.r
+            radiusY: path.r
+          }
+          PathLine {
+            x: 0
+            y: 0
+          }
         }
       }
 

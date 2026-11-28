@@ -15,21 +15,21 @@ BarButton {
     trigger: IconLabel {
       text: Format.pct(SysStats.gpu)
       icon: "\u{F08AE}"
-      color: SysStats.gpu > 0.85 ? Theme.error : Theme.foreground
+      color: SysStats.gpu > 0.85 ? Theme.error : Theme.accent
       iconColor: SysStats.gpu > 0.85 ? Theme.error : Theme.accent
     }
 
     IconLabel {
       text: Format.deg(SysStats.gpuTemp)
       icon: "\uf2c9"
-      color: SysStats.gpuTemp > 80 ? Theme.error : Theme.foreground
+      color: SysStats.gpuTemp > 80 ? Theme.error : Theme.accent
       iconColor: SysStats.gpuTemp > 80 ? Theme.error : Theme.accent
     }
 
     IconLabel {
       text: Format.pct(SysStats.vram)
       icon: "\u{F061A}"
-      color: SysStats.vram > 0.85 ? Theme.error : Theme.foreground
+      color: SysStats.vram > 0.85 ? Theme.error : Theme.accent
       iconColor: SysStats.vram > 0.85 ? Theme.error : Theme.accent
     }
   }

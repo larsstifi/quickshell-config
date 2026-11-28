@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import qs.services
 
 // Chrome only: background, hover tint, click, padding. Put any children inside.
@@ -9,6 +10,7 @@ Rectangle {
   property int hPadding: 6
   property color baseColor: "transparent"
   readonly property alias hovered: mouse.containsMouse
+  property int contentAlign: Qt.AlignHCenter
   signal clicked(int button)
 
   implicitHeight: 26
@@ -31,9 +33,14 @@ Rectangle {
     }
   }
 
-  Row {
+  RowLayout {
     id: inner
-    anchors.centerIn: parent
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: root.contentAlign === Qt.AlignLeft ? parent.left : undefined
+    anchors.right: root.contentAlign === Qt.AlignRight ? parent.right : undefined
+    anchors.horizontalCenter: root.contentAlign === Qt.AlignHCenter ? parent.horizontalCenter : undefined
+    anchors.leftMargin: root.hPadding
+    anchors.rightMargin: root.hPadding
     spacing: 4
   }
 

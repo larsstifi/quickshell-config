@@ -8,7 +8,7 @@ HoverReveal {
   keepOpen: slider.dragging
 
   trigger: IconButton {
-    icon: NightLight.active ? "\uf186" : "\uf185"     // moon : sun
+    icon: NightLight.active ? "\uf186" : "\uf522"     // moon : sun
     iconColor: NightLight.active ? Theme.warning : Theme.accent
     onClicked: NightLight.toggle()
   }

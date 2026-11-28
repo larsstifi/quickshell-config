@@ -23,10 +23,4 @@ Item {
       cat.currentFrame = 0;
     }
   }
-
-  MouseArea {
-    anchors.fill: parent
-    cursorShape: Qt.PointingHandCursor
-    onClicked: Media.player.togglePlaying()
-  }
 }

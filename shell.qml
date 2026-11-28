@@ -2,9 +2,13 @@
 import Quickshell
 import QtQuick
 import qs.layouts
+import qs.components
+import qs.widgets
 
 Scope {
   id: root
+
+  Shortcuts{}
 
   Variants {
     model: Quickshell.screens

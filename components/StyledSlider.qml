@@ -11,6 +11,7 @@ Item {
   property int knobSize: 10
   readonly property alias dragging: area.pressed
   signal moved(real value)
+  signal released(real value)
 
   implicitWidth: 100
   implicitHeight: 26
@@ -63,5 +64,6 @@ Item {
         emitFrom(event.x);
       }
     }
+    onReleased: event => root.released(Math.max(0, Math.min(1, (event.x - track.x) / track.width)))
   }
 }

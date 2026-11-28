@@ -9,6 +9,7 @@ Item {
   property int padding: 4
   property int depth: 3            // shadow offset
   property real radius: Theme.boxRadius
+  property var color: Theme.backgroundDark
 
   implicitWidth: row.implicitWidth + padding * 2
   implicitHeight: row.implicitHeight + padding * 2
@@ -18,7 +19,7 @@ Item {
     id: bg
     anchors.fill: parent
     radius: root.radius
-    color: Theme.backgroundDark
+    color: root.color
   }
 
   // inner shadow: blurred ring outside the edge, masked to the box

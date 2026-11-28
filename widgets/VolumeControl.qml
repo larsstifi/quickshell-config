@@ -8,6 +8,7 @@ HoverReveal {
   spacing: 4
   // stay open while dragging, even if the cursor leaves the widget
   keepOpen: slider.dragging
+  revealLeft: false
 
   trigger: IconButton {
     icon: {
@@ -33,7 +34,7 @@ HoverReveal {
 
   IconButton {
     icon: Math.round(Audio.volume * 100) + "%"
-    iconColor: Audio.muted ? Theme.muted : Theme.foreground
+    iconColor: Audio.muted ? Theme.muted : Theme.accent
     implicitWidth: maxWidth.width + hPadding * 2   // fixed: no jitter
     onClicked: Quickshell.execDetached(["pavucontrol"])
 

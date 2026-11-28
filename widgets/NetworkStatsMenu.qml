@@ -39,12 +39,14 @@ BarButton {
       text: Format.bytes(SysStats.netRx)
       icon: "\uf019"
       color: root.device ? Theme.accent : Theme.muted
+      iconColor: root.device ? Theme.accent : Theme.muted
     }
 
     IconLabel {
       text: Format.bytes(SysStats.netTx)
       icon: "\uf093"
       color: root.device ? Theme.accent : Theme.muted
+      iconColor: root.device ? Theme.accent : Theme.muted
     }
   }
 }

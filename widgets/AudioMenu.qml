@@ -1,26 +1,40 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Widgets
 import qs.components
 import qs.services
+import qs.widgets
 
 RowLayout {
+  id: root
   spacing: 4
   readonly property bool musicPlaying: Media.player?.isPlaying ?? false
 
-  ImageButton {
-    visible: Media.player !== null
-    source: Media.appIcon
-    onClicked: Media.player.raise()    // bring the app's window to front
+  BarButton {
+    id: mediaBtn
+    IconImage {
+      visible: Media.player !== null
+      source: Media.appIcon
+      implicitSize: 16
+    }
+
+    Label {
+      visible: Media.player !== null
+      text: (Media.player?.trackArtist ? Media.player.trackArtist + " – " : "") + (Media.player?.trackTitle ?? "")
+      Layout.maximumWidth: 150
+      elide: Text.ElideRight
+    }
+
+    Bongocat {}
   }
 
-  Label {
-    visible: Media.player !== null
-    text: (Media.player?.trackArtist ? Media.player.trackArtist + " – " : "") + (Media.player?.trackTitle ?? "")
-    elide: Text.ElideRight
-    Layout.maximumWidth: 200
-  }
+  BarPopup {
+    trigger: mediaBtn
+    MediaPane{
 
-  Bongocat {}
+    }
+
+  }
 
   IconButton {
     visible: Media.player?.canGoPrevious ?? false
@@ -30,7 +44,7 @@ RowLayout {
 
   IconButton {
     visible: Media.player !== null
-    icon: musicPlaying ? "\uf04c" : "\uf04b"
+    icon: root.musicPlaying ? "\uf04c" : "\uf04b"
     onClicked: Media.player.togglePlaying()
   }
 
